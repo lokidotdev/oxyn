@@ -2,7 +2,7 @@ import { Link } from '@tanstack/react-router'
 import { groupedAs, states } from '#/features/states'
 import { ArrowUpRightIcon, CoffeeIcon, HeartIcon } from './icons'
 import { LogoMark } from './logo-mark'
-import { REPO_URL } from './site-header'
+import { REPO_URL } from '#/shared/lib/github'
 
 const AUTHOR_URL = 'https://x.com/lokidotdev'
 const GITHUB_SPONSOR_URL = 'https://github.com/sponsors/lokidotdev'
