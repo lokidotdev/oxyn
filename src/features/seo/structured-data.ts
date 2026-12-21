@@ -1,6 +1,6 @@
 import { components, groupedAs, useCaseFor } from '#/features/states'
 import type { StateDefinition } from '#/features/states'
-import { REPO_URL } from '#/shared/ui/site-header'
+import { REPO_URL } from '#/shared/lib/github'
 import { SITE_NAME, SITE_TAGLINE, absoluteUrl } from '#/shared/lib/site'
 
 const WEBSITE_ID = absoluteUrl('/#website')

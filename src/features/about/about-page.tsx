@@ -6,7 +6,7 @@ import type { BarRingAnimation } from '#/registry/bar-ring/bar-ring'
 import { useDotColor } from '#/shared/lib/theme'
 import { CodeBlock } from '#/shared/ui/code-block'
 import { ArrowUpRightIcon, GitHubIcon } from '#/shared/ui/icons'
-import { REPO_URL } from '#/shared/ui/site-header'
+import { REPO_URL } from '#/shared/lib/github'
 
 const AUTHOR_URL = 'https://x.com/lokidotdev'
 

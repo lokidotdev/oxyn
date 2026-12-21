@@ -3,6 +3,7 @@ import { LayoutGroup, m, useReducedMotion } from 'motion/react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { states } from '#/features/states'
 import { cn } from '#/shared/lib/cn'
+import { useStarCount } from '#/shared/lib/github'
 import { ArrowUpRightIcon, CheckIcon } from '#/shared/ui/icons'
 import { LogoMark } from '#/shared/ui/logo-mark'
 import { compact, isPriced, money, oneTimePricing, requestManageLink, sponsorsQuery, statsQuery, track } from './data'
@@ -126,16 +127,17 @@ function Stat({
 
 function Stats() {
   const stats = useQuery(statsQuery).data
+  const stars = useStarCount()
   return (
     <section aria-label="Reach" className="flex flex-col gap-3 pt-16">
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat value={stats?.pageviewsMonth ?? null} label="Pageviews, last 30 days" />
-        <Stat value={stats?.stars ?? null} label="GitHub stars" />
+        <Stat value={stars ?? stats?.stars ?? null} label="GitHub stars" />
         <Stat value={states.length} label="Loaders" />
         <Stat value="Free" label="For anything you build" />
       </div>
       <Stat value={stats?.pageviewsTotal ?? null} label="Pageviews since launch" className="py-10" />
-      <p className="text-center font-mono text-[11px] text-faint">Live from our Umami analytics. Updated hourly.</p>
+      <p className="text-center font-mono text-[11px] text-faint">Pageviews from our Umami analytics, updated hourly. Stars live from GitHub.</p>
     </section>
   )
 }

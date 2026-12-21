@@ -3,11 +3,11 @@ import { AnimatePresence, m, useReducedMotion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { groups } from '#/features/states'
 import { cn } from '#/shared/lib/cn'
+import { REPO_URL, useStarCount } from '#/shared/lib/github'
 import { isThemeSwitching, setTheme, useThemeTarget } from '#/shared/lib/theme'
 import { GitHubIcon, MoonIcon, SunIcon } from './icons'
 import { LogoMark } from './logo-mark'
 
-export const REPO_URL = 'https://github.com/lokidotdev/oxyn-frontend'
 
 /** One nav entry per component group, named by its shape ("Dot Globe" → "Globe", "Arc Rings" → "Arc"). */
 const NAV = groups.map((g) => ({ slug: g.slug, label: g.name.replace(/^Dot | Rings?$/g, '') }))
@@ -57,25 +57,8 @@ export function SiteHeader() {
   )
 }
 
-const REPO_API_URL = REPO_URL.replace('https://github.com/', 'https://api.github.com/repos/')
-
 /** Compact star count: 1234 → "1.2k". */
 const formatStars = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(n >= 10_000 ? 0 : 1).replace(/\.0$/, '')}k` : String(n))
-
-function useStarCount() {
-  const [stars, setStars] = useState<number | null>(null)
-  useEffect(() => {
-    const ctrl = new AbortController()
-    fetch(REPO_API_URL, { signal: ctrl.signal, headers: { Accept: 'application/vnd.github+json' } })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d: { stargazers_count?: number } | null) => {
-        if (typeof d?.stargazers_count === 'number') setStars(d.stargazers_count)
-      })
-      .catch(() => {})
-    return () => ctrl.abort()
-  }, [])
-  return stars
-}
 
 function GitHubStarButton() {
   const stars = useStarCount()
