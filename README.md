@@ -1,13 +1,43 @@
-# oxyn site
+# Oxyn
 
-The catalog, component pages and playground for [oxyn](../README.md), plus the loader source in `src/registry/`.
+Animated React loaders for AI agent states, including thinking, reading, searching, and processing.
+
+[Browse the loaders and playground](https://oxyn.space).
+
+## Use a loader
+
+In an existing React project configured for shadcn, add Dot Globe:
+
+```bash
+npx shadcn@latest add https://oxyn.space/r/dot-globe.json
+```
+
+Import `DotGlobe` from the file added to your project's configured components directory. For example, if the component is in `@/components/dot-globe`:
+
+```tsx
+import { DotGlobe } from "@/components/dot-globe";
+
+export function AgentLoader({ searching }: { searching: boolean }) {
+  return (
+    <DotGlobe
+      animation={searching ? "search" : "read"}
+      color="currentColor"
+      label={searching ? "Searching" : "Reading"}
+    />
+  );
+}
+```
+
+You can also copy the component source directly from its [playground](https://oxyn.space/components/dot-globe).
+
+## Run the site locally
+
+This repository contains the catalog, component pages and playground. Loader source is in `src/registry/`.
 
 ```bash
 pnpm install
 pnpm dev
 ```
-
-Scripts, deploy notes and the rules for adding a loader are in [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 ## License
 
